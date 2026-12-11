@@ -10,7 +10,10 @@ from app.browser.browser_manager import BrowserManager
 from app.browser.browser_session import BrowserSession
 from app.core.config_manager import ConfigManager
 from app.database.manager import DatabaseManager
+from app.database.repositories.account_repository import AccountRepository
 from app.database.repositories.settings_repository import SettingsRepository
+from app.integrations.facebook.account_service import FacebookAccountService
+from app.integrations.facebook.worker import FacebookBrowserWorker
 from app.logging.logger import get_logger, setup_logging, shutdown_logging
 from app.ui.main_window import MainWindow
 from app.utils.paths import AppPaths, resolve_paths
@@ -30,6 +33,8 @@ class SocialNexaApplication:
         self.config_manager = ConfigManager(paths=self.paths)
         self.db_manager: DatabaseManager | None = None
         self.browser_manager = BrowserManager(paths=self.paths)
+        self.facebook_service: FacebookAccountService | None = None
+        self.facebook_worker: FacebookBrowserWorker | None = None
         self.window: MainWindow | None = None
         self.logger = get_logger("app")
         self._initialized = False
@@ -58,6 +63,12 @@ class SocialNexaApplication:
         app_name = config.get("app_name", __app_name__)
         app_version = config.get("app_version", __version__)
 
+        self.facebook_service = FacebookAccountService(
+            self.browser_manager,
+            AccountRepository(self.db_manager.connection),
+        )
+        self.facebook_worker = FacebookBrowserWorker(self.browser_manager)
+
         self.qt_app.setApplicationName(app_name)
         self.qt_app.setApplicationVersion(app_version)
         self.qt_app.aboutToQuit.connect(self.shutdown)
@@ -66,6 +77,8 @@ class SocialNexaApplication:
             app_name=app_name,
             app_version=app_version,
             logs_dir=self.paths.logs_dir,
+            facebook_service=self.facebook_service,
+            facebook_worker=self.facebook_worker,
         )
         self._initialized = True
         self.logger.info("Initialized %s v%s", app_name, app_version)
@@ -89,6 +102,8 @@ class SocialNexaApplication:
             return
         self._shutdown_called = True
         self.logger.info("Shutting down %s", __app_name__)
+        if self.facebook_worker is not None:
+            self.facebook_worker.stop_worker()
         self.browser_manager.stop()
         if self.db_manager is not None:
             self.db_manager.close()

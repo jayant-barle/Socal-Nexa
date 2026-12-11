@@ -6,7 +6,7 @@
 | 02 | Desktop UI & Navigation System | Build dark neon-lime theme, reusable components, persistent sidebar, and 10 screen shells | Completed (v0.2.0) |
 | 03 | Database & Persistence Layer | Implement SQLite connection, migrations (`0001`–`0002`), models, repositories, and unified ConfigManager sync | Completed (v0.3.1) |
 | 04 | Browser Automation Core | Establish Playwright Chrome detection, isolated profile locking, lifecycle state machine, and health checks | Completed (v0.4.0) |
-| 05 | Facebook Account & Page Connection | Implement authenticated Facebook Page profile management | Planned |
+| 05 | Facebook Account & Page Connection | Implement interactive Chrome Facebook login, session verification, Page discovery/fallback, and SQLite persistence | Completed (v0.5.0) |
 | 06 | Secure Credential & Secret Store | Add encrypted/OS-keyring secret storage for tokens and API keys | Planned |
 | 07 | Global Trend Discovery | Fetch and normalize global trending topics | Planned |
 | 08 | Indian Trend Discovery | Fetch and normalize India-specific trending topics | Planned |

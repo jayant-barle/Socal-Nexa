@@ -1,3 +1,29 @@
+# Testing & Verification — Stage 05 (v0.5.0)
+
+## Stage 05 Test Cases (`tests/test_facebook_auth.py`)
+
+- `test_auth_detection_states_and_account_parsing`
+- `test_login_workflow_navigation_disconnect_and_startup_failure`
+- `test_page_discovery_zero_one_multiple_and_manual_validation`
+- `test_account_service_persistence_and_safe_disconnect`
+- `test_worker_duplicate_prevention_and_ui_states`
+
+## Manual Verification Instructions (Optional Real Chrome)
+
+1. Launch `.\.venv\Scripts\python.exe -m app.main` and open **Facebook Account**.
+2. Click **Connect Facebook** and sign in manually inside the opened Chrome window (complete any 2FA/checkpoint directly in Chrome).
+3. Verify detected account name and accessible Pages (or validate a Page URL manually), then click **Confirm Selected Page**.
+4. Click **Disconnect** to verify status returns to **Not Connected** while preserving `data/browser_profile/`.
+
+## Verification Results (v0.5.0)
+
+- `pytest -v`: **33 passed**
+- `pytest --cov=app --cov-report=term-missing`: **33 passed**
+- `ruff check .` & `ruff format --check .`: **All checks passed**
+- Application launch and shutdown verified (`EXIT_CODE: 0`).
+
+---
+
 # Testing & Verification — Stage 04 (v0.4.0)
 
 ## Stage 04 Test Cases (`tests/test_browser.py`)

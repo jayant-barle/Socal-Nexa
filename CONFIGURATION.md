@@ -20,4 +20,4 @@ Keys matching `token`, `password`, `secret`, `api_key`, `apikey`, `credential`, 
 
 ## Browser Configuration
 
-Browser runtime options (`BrowserConfig`: executable path, headless mode, window dimensions, timeouts, isolated `profile_dir`, and `extra_args`) are documented in [BROWSER_AUTOMATION.md](BROWSER_AUTOMATION.md).
+Browser runtime options (`BrowserConfig`: executable path, headless mode, window dimensions, timeouts, isolated `profile_dir`, and `extra_args`) are documented in [BROWSER_AUTOMATION.md](BROWSER_AUTOMATION.md). Facebook Page selection metadata is stored in `facebook_accounts` (never passwords, cookies, or tokens).

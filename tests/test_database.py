@@ -16,11 +16,11 @@ def test_database_initialization_and_migrations(tmp_path: Path) -> None:
 
     try:
         assert db_path.exists()
-        assert manager.applied_migrations() == ["0001", "0002"]
+        assert manager.applied_migrations() == ["0001", "0002", "0003"]
 
         # Re-running initialize is idempotent.
         manager.initialize()
-        assert manager.applied_migrations() == ["0001", "0002"]
+        assert manager.applied_migrations() == ["0001", "0002", "0003"]
 
         conn = manager.connection.connect()
         fk_enabled = conn.execute("PRAGMA foreign_keys;").fetchone()[0]

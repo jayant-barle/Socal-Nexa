@@ -23,6 +23,7 @@ Migrations live in `app/database/migrations/` and are executed sequentially by `
 Currently registered migrations:
 1. `0001_initial_schema` — Core tables and indexes.
 2. `0002_publishing_history` — `publishing_history` table and indexes.
+3. `0003_facebook_account_metadata` — Adds `account_id`, `account_display_name`, `page_url`, `browser_profile_ref`, and `last_verified_at` to `facebook_accounts`.
 
 ## 3. Tables & Columns
 

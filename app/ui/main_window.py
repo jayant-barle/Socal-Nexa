@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
@@ -9,6 +10,10 @@ from PySide6.QtWidgets import QHBoxLayout, QMainWindow, QStackedWidget, QVBoxLay
 
 from app import __app_name__, __version__
 from app.logging.logger import get_logger
+
+if TYPE_CHECKING:
+    from app.integrations.facebook.account_service import FacebookAccountService
+    from app.integrations.facebook.worker import FacebookBrowserWorker
 from app.ui.components import Header, Sidebar
 from app.ui.pages import (
     ActivityLogsPage,
@@ -61,9 +66,13 @@ class MainWindow(QMainWindow):
         app_version: str = __version__,
         *,
         logs_dir: Path | None = None,
+        facebook_service: "FacebookAccountService | None" = None,
+        facebook_worker: "FacebookBrowserWorker | None" = None,
     ) -> None:
         super().__init__()
         self._logs_dir = logs_dir
+        self._facebook_service = facebook_service
+        self._facebook_worker = facebook_worker
         self._pages: dict[str, PageEntry] = {}
         self._current_page_key: str = ""
 
@@ -163,10 +172,13 @@ class MainWindow(QMainWindow):
             (
                 "facebook_account",
                 "Facebook Account",
-                "Manage Facebook Page connection and session status (placeholder).",
+                "Manage interactive Facebook login and Page selection.",
                 "management",
                 "◎",
-                FacebookAccountPage(),
+                FacebookAccountPage(
+                    account_service=self._facebook_service,
+                    worker=self._facebook_worker,
+                ),
             ),
             (
                 "ai_configuration",

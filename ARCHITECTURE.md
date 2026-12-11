@@ -1,8 +1,8 @@
-# Architecture — Social Nexa (Stage 04 — v0.4.0)
+# Architecture — Social Nexa (Stage 05 — v0.5.0)
 
 ## 1. Current Architecture
 
-Stage 04 adds the Chrome browser automation foundation (`app/browser/`, see [BROWSER_AUTOMATION.md](BROWSER_AUTOMATION.md)) integrated with `SocialNexaApplication` lifecycle without launching Chrome at startup:
+Stage 05 adds the Facebook authentication and Page selection layer (`app/integrations/facebook/`), a single-thread Playwright Qt worker (`FacebookBrowserWorker`), and interactive `FacebookAccountPage` integration:
 
 ```text
 app/main.py
@@ -10,11 +10,12 @@ app/main.py
           ├── app/ui/main_window.py (MainWindow, QStackedWidget)
           │      ├── app/ui/theme/ (colors, typography, styles)
           │      ├── app/ui/components/ (Sidebar, Header, StatCard, ContentCard, EmptyState, ...)
-          │      └── app/ui/pages/ (10 screen shells + BasePage)
+          │      └── app/ui/pages/ (10 screens; FacebookAccountPage wired to FacebookAccountService + Worker)
+          ├── app/integrations/facebook/ (FacebookAuthWorkflow, auth_detector, page_discovery, FacebookAccountService, FacebookBrowserWorker)
           ├── app/browser/ (BrowserManager, BrowserConfig, detect_chrome_executable, BrowserSession, BrowserHealthStatus)
           ├── app/core/config_manager.py (ConfigManager + optional SettingsRepository sync)
           │      └── app/config/defaults.py
-          ├── app/database/ (DatabaseConnection, DatabaseManager, migrations, models, repositories)
+          ├── app/database/ (DatabaseConnection, DatabaseManager, migrations 0001-0003, models, repositories)
           ├── app/logging/logger.py (setup_logging, get_logger, RedactingFilter)
           └── app/utils/paths.py (AppPaths, resolve_paths, ensure_directories)
 ```

@@ -57,3 +57,8 @@ If no executable is found, `BrowserNotFoundError` is raised.
 - **Chrome not found:** Install Google Chrome or configure `BrowserConfig.executable_path`.
 - **Profile locked:** Ensure no stale Social Nexa process holds `data/browser_profile/.social_nexa.lock`.
 - **Security:** Never accesses the user's personal Chrome profile, never stores secrets in browser config, and never implements anti-bot or CAPTCHA bypasses.
+
+## 8. Facebook Interactive Authentication (Stage 05)
+
+- `FacebookBrowserWorker` (`app/integrations/facebook/worker.py`) keeps all Playwright sync operations on a single dedicated `QThread` so the PySide6 UI remains responsive and Playwright thread-affinity is preserved.
+- `FacebookAuthWorkflow` opens `https://www.facebook.com/login` in the isolated `data/browser_profile/` context and waits for positive authenticated UI signals before allowing Page discovery or manual Page URL verification.

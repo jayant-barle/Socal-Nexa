@@ -2,6 +2,14 @@
 
 All notable changes to Social Nexa will be documented in this file.
 
+## [0.5.0] - 2026-12-11 (Stage 05)
+
+### Added
+- Facebook authentication and Page selection integration (`app/integrations/facebook/`): interactive login workflow, positive UI-based auth/checkpoint/expiry detection, accessible Page discovery, manual Page URL validation fallback, and `FacebookAccountService`.
+- Single-thread Playwright Qt worker (`FacebookBrowserWorker`) wired to `FacebookAccountPage` and `SocialNexaApplication` lifecycle.
+- Sequential migration `0003_facebook_account_metadata.py` extending `facebook_accounts` with `account_id`, `account_display_name`, `page_url`, `browser_profile_ref`, and `last_verified_at`.
+- Mocked test suite (`tests/test_facebook_auth.py`).
+
 ## [0.4.0] - 2026-12-11 (Stage 04)
 
 ### Added

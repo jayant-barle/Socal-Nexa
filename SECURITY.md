@@ -22,3 +22,10 @@
 - `BrowserConfig` rejects any `profile_dir` pointing to the user's personal Chrome `User Data` directory and forbids dangerous flags such as `--user-data-dir`, `--profile-directory`, and `--remote-debugging-pipe`.
 - `ProfileLock` prevents concurrent browser processes from corrupting `data/browser_profile`.
 - No CAPTCHA solving, anti-bot circumvention, or credential persistence is implemented.
+
+## 5. Facebook Authentication & Session Security (Stage 05)
+
+- Users log in interactively inside the managed Chrome window; Social Nexa never prompts for, reads, or stores Facebook passwords, session cookies, access tokens, or browser storage contents.
+- `auth_detector.py` inspects only URLs and visible navigation/form elements, pausing for user completion whenever a checkpoint or 2FA prompt is detected.
+- `AccountRepository` persists only non-secret Page metadata (`page_id`, `page_name`, `page_url`, `account_display_name`, `browser_profile_ref`, `last_verified_at`).
+- Disconnecting updates DB state to `disconnected` and closes the managed browser while preserving `data/browser_profile/` without touching the user's personal Chrome profile.

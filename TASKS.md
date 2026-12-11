@@ -1,3 +1,14 @@
+# Tasks — Stage 05 (v0.5.0)
+
+- [x] Audit Stage 04 baseline (`3f1f65f`), `facebook_accounts` schema, `AccountRepository`, and `FacebookAccountPage`
+- [x] Add sequential migration `0003_facebook_account_metadata.py` and extend `FacebookAccount` / `AccountRepository`
+- [x] Implement `app/integrations/facebook/` (`exceptions.py`, `auth_detector.py`, `page_discovery.py`, `facebook_auth.py`, `account_service.py`, `worker.py`)
+- [x] Wire `FacebookAccountPage`, `MainWindow`, and `SocialNexaApplication` with single-thread Playwright worker
+- [x] Write mocked tests (`tests/test_facebook_auth.py`) and update `tests/test_database.py`
+- [x] Update documentation, bump version to `0.5.0`, run full verification suite, and commit
+
+---
+
 # Tasks — Stage 04 (v0.4.0)
 
 - [x] Audit Stage 03 baseline (`7c7f773`) and evaluate Playwright vs Selenium

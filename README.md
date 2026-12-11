@@ -2,7 +2,7 @@
 
 AI-powered social media automation desktop application built with Python and PySide6 for Windows 11.
 
-> **Current Status:** Stage 04 of 22 (`v0.4.0`) — Chrome Browser Automation Foundation (`app/browser/` with Playwright, Windows Chrome detection, isolated profile locking, and lifecycle management). Facebook login, publishing, AI, and trend features are not yet implemented.
+> **Current Status:** Stage 05 of 22 (`v0.5.0`) — Facebook Authentication & Page Selection (interactive Chrome login, positive session verification, Page discovery/manual URL fallback, and SQLite Page metadata persistence). Publishing, AI, and trend features are not yet implemented.
 
 ## Prerequisites
 
