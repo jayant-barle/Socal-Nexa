@@ -3,8 +3,8 @@
 | Stage | Title | Objective | Status |
 |---|---|---|---|
 | 01 | Project Foundation & Environment Setup | Establish Python/PySide6 environment, entry point, config, logging, paths, tests, and docs | Completed (v0.1.0) |
-| 02 | Database & Persistence Layer | Introduce SQLite schema, migrations, and repository layer in `data/` | Planned |
-| 03 | UI Shell & Navigation Framework | Build main dashboard layout, sidebar navigation, and theme support | Planned |
+| 02 | Desktop UI & Navigation System | Build dark neon-lime theme, reusable components, persistent sidebar, and 10 screen shells | Completed (v0.2.0) |
+| 03 | Database & Persistence Layer | Introduce SQLite schema, migrations, and repository layer in `data/` | Planned |
 | 04 | Secure Credential & Secret Store | Add encrypted/OS-keyring secret storage for tokens and API keys | Planned |
 | 05 | Facebook Account & Page Connection | Implement authenticated Facebook Page profile management | Planned |
 | 06 | Browser Automation Core | Establish controlled Chrome/Playwright automation foundation | Planned |

@@ -2,6 +2,15 @@
 
 All notable changes to Social Nexa will be documented in this file.
 
+## [0.2.0] - 2026-12-11 (Stage 02)
+
+### Added
+- Centralized dark neon-lime design system (`app/ui/theme/colors.py`, `typography.py`, `styles.py`).
+- Reusable UI components (`app/ui/components/`: `Sidebar`, `SidebarNavItem`, `Header`, `StatCard`, `StatusIndicator`, `ContentCard`, `SectionHeading`, `ToggleSettingRow`, `EmptyState`, `ActionButton`).
+- Persistent desktop shell (`app/ui/main_window.py`) with `QStackedWidget` navigation and `ActivityLogsPage` wired to `logs/social_nexa.log`.
+- Ten screen shells (`Dashboard`, `Trend Discovery`, `Content Studio`, `Folder Automation`, `Publishing Queue`, `Scheduler`, `Facebook Account`, `AI Configuration`, `Automation Settings`, `Activity Logs`).
+- Automated navigation and window initialization tests (`tests/test_navigation.py`, `tests/test_application.py`).
+
 ## [0.1.0] - 2026-12-11 (Stage 01)
 
 ### Added

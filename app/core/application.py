@@ -1,48 +1,12 @@
 """Main PySide6 application controller and minimal foundation window."""
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont
-from PySide6.QtWidgets import QApplication, QLabel, QMainWindow, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication
 
 from app import __app_name__, __version__
 from app.core.config_manager import ConfigManager
 from app.logging.logger import get_logger, setup_logging, shutdown_logging
+from app.ui.main_window import MainWindow
 from app.utils.paths import AppPaths, resolve_paths
-
-
-class MainWindow(QMainWindow):
-    """Temporary Stage 01 foundation window."""
-
-    def __init__(self, app_name: str = __app_name__, app_version: str = __version__) -> None:
-        super().__init__()
-        self.setWindowTitle(app_name)
-        self.setMinimumSize(720, 460)
-
-        container = QWidget(self)
-        layout = QVBoxLayout(container)
-        layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.setSpacing(10)
-
-        title_label = QLabel(app_name, container)
-        title_font = QFont()
-        title_font.setPointSize(24)
-        title_font.setBold(True)
-        title_label.setFont(title_font)
-        title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        subtitle_label = QLabel("AI-Powered Social Media Automation", container)
-        subtitle_font = QFont()
-        subtitle_font.setPointSize(12)
-        subtitle_label.setFont(subtitle_font)
-        subtitle_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        version_label = QLabel(f"v{app_version}", container)
-        version_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        layout.addWidget(title_label)
-        layout.addWidget(subtitle_label)
-        layout.addWidget(version_label)
-        self.setCentralWidget(container)
 
 
 class SocialNexaApplication:
@@ -81,7 +45,11 @@ class SocialNexaApplication:
         self.qt_app.setApplicationVersion(app_version)
         self.qt_app.aboutToQuit.connect(self.shutdown)
 
-        self.window = MainWindow(app_name=app_name, app_version=app_version)
+        self.window = MainWindow(
+            app_name=app_name,
+            app_version=app_version,
+            logs_dir=self.paths.logs_dir,
+        )
         self._initialized = True
         self.logger.info("Initialized %s v%s", app_name, app_version)
 

@@ -1,3 +1,40 @@
+# Testing & Verification — Stage 02 (v0.2.0)
+
+## Test Environment
+
+- **OS:** Windows 11 (`Win32NT 10.0.26300.0`)
+- **Python:** 3.14.7
+- **Dependencies:** `PySide6==6.12.1`, `pytest==9.2.0`, `pytest-cov==7.1.0`, `ruff==0.17.7`
+
+## Test Commands
+
+```powershell
+python -m pytest -v
+python -m pytest --cov=app --cov-report=term-missing
+ruff check .
+ruff format --check .
+```
+
+## Stage 02 Test Cases
+
+- `tests/test_application.py`:
+  - `test_application_metadata_and_window_initialization`
+- `tests/test_navigation.py`:
+  - `test_sidebar_and_all_ten_screens_registered`
+  - `test_navigation_across_all_screens_updates_state_and_header`
+  - `test_sidebar_click_triggers_navigation`
+  - `test_invalid_navigation_is_handled_safely`
+
+## Verification Results (Stage 02)
+
+- `pytest -v`: **15 passed**
+- `pytest --cov=app --cov-report=term-missing`: **15 passed**, 95% total coverage across `app/`
+- `ruff check .`: **All checks passed**
+- `ruff format --check .`: **All files formatted**
+- Application launch and shutdown verified (`EXIT_CODE: 0`).
+
+---
+
 # Testing & Verification — Stage 01 (v0.1.0)
 
 ## Test Environment

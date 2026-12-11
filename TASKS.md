@@ -1,3 +1,17 @@
+# Tasks — Stage 02 (v0.2.0)
+
+- [x] Audit Stage 01 codebase, structure, config, logging, tests, and Git status
+- [x] Create centralized dark neon-lime theme system (`app/ui/theme/`)
+- [x] Create reusable UI components (`app/ui/components/`)
+- [x] Implement all ten placeholder screens and `ActivityLogsPage` (`app/ui/pages/`)
+- [x] Implement persistent `MainWindow` with `QStackedWidget` navigation (`app/ui/main_window.py`)
+- [x] Update version to `0.2.0` and integrate `MainWindow` in `app/core/application.py`
+- [x] Add automated tests for window initialization, sidebar, all 10 screens, and navigation (`tests/test_navigation.py`)
+- [x] Verify `pytest`, `pytest-cov`, `ruff check`, `ruff format --check`, and app launch/shutdown
+- [x] Update documentation and commit Stage 02 changes
+
+---
+
 # Tasks — Stage 01 (v0.1.0)
 
 - [x] Inspect workspace, Python version, Windows compatibility, Git, and installed packages

@@ -3,7 +3,7 @@
 import os
 from pathlib import Path
 
-from PySide6.QtWidgets import QApplication, QLabel
+from PySide6.QtWidgets import QApplication
 
 from app import __app_name__, __version__
 from app.core.application import SocialNexaApplication
@@ -23,10 +23,8 @@ def test_application_metadata_and_window_initialization(tmp_path: Path) -> None:
         assert qt_app.applicationVersion() == __version__
         assert controller.window is not None
         assert controller.window.windowTitle() == __app_name__
-
-        labels = [label.text() for label in controller.window.findChildren(QLabel)]
-        assert __app_name__ in labels
-        assert "AI-Powered Social Media Automation" in labels
-        assert f"v{__version__}" in labels
+        assert not controller.window.windowIcon().isNull()
+        assert controller.window.minimumWidth() >= 920
+        assert controller.window.minimumHeight() >= 620
     finally:
         controller.shutdown()
