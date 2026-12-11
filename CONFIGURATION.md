@@ -17,3 +17,7 @@ Configuration is stored locally in `config/settings.json` (git-ignored) and mana
 ## Secret Protection
 
 Keys matching `token`, `password`, `secret`, `api_key`, `apikey`, `credential`, or `private_key` are rejected on update and ignored on load.
+
+## Browser Configuration
+
+Browser runtime options (`BrowserConfig`: executable path, headless mode, window dimensions, timeouts, isolated `profile_dir`, and `extra_args`) are documented in [BROWSER_AUTOMATION.md](BROWSER_AUTOMATION.md).

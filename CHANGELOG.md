@@ -2,6 +2,13 @@
 
 All notable changes to Social Nexa will be documented in this file.
 
+## [0.4.0] - 2026-12-11 (Stage 04)
+
+### Added
+- Playwright-based Chrome automation foundation (`app/browser/`) with Windows Chrome detection (`PROGRAMFILES`, `LOCALAPPDATA`, Windows Registry, `PATH`), `BrowserConfig` validation, `BrowserManager` lifecycle (`STOPPED -> STARTING -> RUNNING -> STOPPING -> STOPPED`, `ERROR`), `ProfileLock`, `BrowserSession`, and `BrowserHealthStatus`.
+- Application lifecycle integration in `SocialNexaApplication` (`request_browser_start`, `browser_health`, and safe `shutdown()` cleanup without auto-launching Chrome on startup).
+- Mocked unit test suite (`tests/test_browser.py`) and `BROWSER_AUTOMATION.md`.
+
 ## [0.3.1] - 2026-12-11 (Stage 03 Remediation)
 
 ### Added

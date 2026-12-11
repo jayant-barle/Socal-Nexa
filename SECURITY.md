@@ -16,3 +16,9 @@
 
 - Configuration parsing handles malformed JSON gracefully and falls back to safe defaults without crashing.
 - Path resolution uses `pathlib.Path` anchored to the application root rather than trusting the current working directory.
+
+## 4. Browser Profile & Automation Safety
+
+- `BrowserConfig` rejects any `profile_dir` pointing to the user's personal Chrome `User Data` directory and forbids dangerous flags such as `--user-data-dir`, `--profile-directory`, and `--remote-debugging-pipe`.
+- `ProfileLock` prevents concurrent browser processes from corrupting `data/browser_profile`.
+- No CAPTCHA solving, anti-bot circumvention, or credential persistence is implemented.

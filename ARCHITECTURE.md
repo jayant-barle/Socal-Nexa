@@ -1,8 +1,8 @@
-# Architecture — Social Nexa (Stage 03 — v0.3.1)
+# Architecture — Social Nexa (Stage 04 — v0.4.0)
 
 ## 1. Current Architecture
 
-Stage 03 adds the SQLite persistence layer, sequential schema migrations (`0001`, `0002`), typed models, and parameterized repositories while keeping `ConfigManager` as the unified configuration interface (see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)):
+Stage 04 adds the Chrome browser automation foundation (`app/browser/`, see [BROWSER_AUTOMATION.md](BROWSER_AUTOMATION.md)) integrated with `SocialNexaApplication` lifecycle without launching Chrome at startup:
 
 ```text
 app/main.py
@@ -11,6 +11,7 @@ app/main.py
           │      ├── app/ui/theme/ (colors, typography, styles)
           │      ├── app/ui/components/ (Sidebar, Header, StatCard, ContentCard, EmptyState, ...)
           │      └── app/ui/pages/ (10 screen shells + BasePage)
+          ├── app/browser/ (BrowserManager, BrowserConfig, detect_chrome_executable, BrowserSession, BrowserHealthStatus)
           ├── app/core/config_manager.py (ConfigManager + optional SettingsRepository sync)
           │      └── app/config/defaults.py
           ├── app/database/ (DatabaseConnection, DatabaseManager, migrations, models, repositories)

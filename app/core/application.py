@@ -5,6 +5,9 @@ from pathlib import Path
 from PySide6.QtWidgets import QApplication
 
 from app import __app_name__, __version__
+from app.browser.browser_health import BrowserHealthStatus
+from app.browser.browser_manager import BrowserManager
+from app.browser.browser_session import BrowserSession
 from app.core.config_manager import ConfigManager
 from app.database.manager import DatabaseManager
 from app.database.repositories.settings_repository import SettingsRepository
@@ -26,6 +29,7 @@ class SocialNexaApplication:
         self.paths = paths if paths is not None else resolve_paths(ensure_dirs=True)
         self.config_manager = ConfigManager(paths=self.paths)
         self.db_manager: DatabaseManager | None = None
+        self.browser_manager = BrowserManager(paths=self.paths)
         self.window: MainWindow | None = None
         self.logger = get_logger("app")
         self._initialized = False
@@ -85,6 +89,15 @@ class SocialNexaApplication:
             return
         self._shutdown_called = True
         self.logger.info("Shutting down %s", __app_name__)
+        self.browser_manager.stop()
         if self.db_manager is not None:
             self.db_manager.close()
         shutdown_logging()
+
+    def request_browser_start(self) -> BrowserSession:
+        """Controlled entry point for future modules to start Chrome on demand."""
+        return self.browser_manager.start()
+
+    def browser_health(self) -> BrowserHealthStatus:
+        """Return current browser health status without launching Chrome."""
+        return self.browser_manager.health_check()

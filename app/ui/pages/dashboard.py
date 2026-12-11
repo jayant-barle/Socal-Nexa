@@ -89,7 +89,7 @@ class DashboardPage(BasePage):
             StatusIndicator("Database Layer: Not Implemented", status="neutral")
         )
         system_card.body_layout.addWidget(
-            StatusIndicator("Browser Automation: Not Implemented", status="neutral")
+            StatusIndicator("Browser Automation: Foundation Ready (Stopped)", status="info")
         )
         system_card.body_layout.addWidget(
             StatusIndicator("AI Providers: Not Implemented", status="neutral")

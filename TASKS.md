@@ -1,3 +1,15 @@
+# Tasks — Stage 04 (v0.4.0)
+
+- [x] Audit Stage 03 baseline (`7c7f773`) and evaluate Playwright vs Selenium
+- [x] Add `playwright>=1.49,<2.0` to `pyproject.toml` and `requirements.txt`
+- [x] Implement `app/browser/` (`exceptions.py`, `browser_config.py`, `browser_detector.py`, `browser_health.py`, `browser_session.py`, `browser_manager.py`)
+- [x] Integrate `BrowserManager` into `SocialNexaApplication` startup/shutdown without auto-launching Chrome
+- [x] Write mocked browser tests (`tests/test_browser.py`) covering detection, config, lifecycle, locking, health, and shutdown
+- [x] Create `BROWSER_AUTOMATION.md` and update documentation and version (`0.4.0`)
+- [x] Run full verification suite (`pytest`, `pytest-cov`, `ruff`, app launch/shutdown) and commit
+
+---
+
 # Tasks — Stage 03 Remediation (v0.3.1)
 
 - [x] Inspect Git state, commit `64022d6`, migrations, models, repositories, and tests

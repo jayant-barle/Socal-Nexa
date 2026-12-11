@@ -1,3 +1,23 @@
+# Testing & Verification — Stage 04 (v0.4.0)
+
+## Stage 04 Test Cases (`tests/test_browser.py`)
+
+- `test_browser_config_validation`
+- `test_chrome_detection_paths_registry_and_missing`
+- `test_browser_lifecycle_duplicate_launch_and_graceful_shutdown`
+- `test_startup_failure_and_profile_locking`
+- `test_unexpected_termination_updates_state_and_health`
+- `test_application_shutdown_stops_active_browser`
+
+## Verification Results (v0.4.0)
+
+- `pytest -v`: **28 passed**
+- `pytest --cov=app --cov-report=term-missing`: **28 passed**, **92%** total coverage across `app/`
+- `ruff check .` & `ruff format --check .`: **All checks passed**
+- Application launch and shutdown verified (`EXIT_CODE: 0`).
+
+---
+
 # Testing & Verification — Stage 03 Remediation (v0.3.1)
 
 ## Additional Stage 03 Remediation Test Cases
