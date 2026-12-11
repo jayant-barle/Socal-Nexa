@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from app.core.config_manager import ConfigManager
-from app.database.exceptions import RecordNotFoundError, ValidationError
+from app.database.exceptions import DatabaseError, RecordNotFoundError, ValidationError
 from app.database.manager import DatabaseManager
 from app.database.repositories import (
     AccountRepository,
@@ -138,5 +138,49 @@ def test_domain_repositories_crud_and_constraints(tmp_path: Path) -> None:
         activity = ActivityRepository(manager.connection)
         activity.record("info", "database", "Stage 03 verified")
         assert len(activity.list_recent(level="INFO")) == 1
+    finally:
+        manager.close()
+
+
+def test_publishing_history_creation_retrieval_nullable_and_invalid_refs(tmp_path: Path) -> None:
+    manager = DatabaseManager(tmp_path / "history.db")
+    manager.initialize()
+    try:
+        content = ContentRepository(manager.connection)
+        post = content.create_post("manual", caption="History test")
+        publishing = PublishingRepository(manager.connection)
+        queued = publishing.enqueue(post.id or 0, status="publishing")
+
+        # Nullable queue/external_post_id/error_details/completed_at
+        h1 = publishing.record_history(post.id or 0, 1, "failed", error_details="timeout")
+        assert h1.publishing_queue_id is None
+        assert h1.external_post_id is None
+        assert h1.completed_at is None
+        assert h1.error_details == "timeout"
+
+        h2 = publishing.record_history(
+            post.id or 0,
+            2,
+            "published",
+            publishing_queue_id=queued.id,
+            external_post_id="fb_post_987",
+            completed_at="2026-12-11T12:05:00Z",
+        )
+        fetched = publishing.get_history_entry(h2.id or 0)
+        assert fetched.external_post_id == "fb_post_987"
+        assert fetched.publishing_queue_id == queued.id
+
+        assert len(publishing.list_history(content_post_id=post.id)) == 2
+        assert len(publishing.list_history(publishing_queue_id=queued.id)) == 1
+        assert len(publishing.list_history(attempt_status="failed")) == 1
+
+        with pytest.raises(ValidationError):
+            publishing.record_history(post.id or 0, 0, "failed")
+
+        with pytest.raises(DatabaseError):
+            publishing.record_history(99999, 1, "failed")
+
+        with pytest.raises(RecordNotFoundError):
+            publishing.get_history_entry(99999)
     finally:
         manager.close()

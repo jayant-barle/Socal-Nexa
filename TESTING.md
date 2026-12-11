@@ -1,3 +1,21 @@
+# Testing & Verification — Stage 03 Remediation (v0.3.1)
+
+## Additional Stage 03 Remediation Test Cases
+
+- `tests/test_database.py`:
+  - Updated `test_database_initialization_and_migrations` to verify migrations `0001` and `0002`, `publishing_history` table creation, and `PRAGMA integrity_check` (`ok`).
+- `tests/test_repositories.py`:
+  - `test_publishing_history_creation_retrieval_nullable_and_invalid_refs`
+
+## Verification Results (v0.3.1)
+
+- `pytest -v`: **22 passed**
+- `pytest --cov=app --cov-report=term-missing`: **22 passed**
+- `ruff check .` & `ruff format --check .`: **All checks passed**
+- Application launch and shutdown verified (`EXIT_CODE: 0`), `PRAGMA integrity_check` returned `ok`.
+
+---
+
 # Testing & Verification — Stage 03 (v0.3.0)
 
 ## Stage 03 Test Cases

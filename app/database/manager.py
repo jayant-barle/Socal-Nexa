@@ -13,6 +13,7 @@ logger = get_logger("database")
 
 _MIGRATIONS = [
     importlib.import_module("app.database.migrations.0001_initial_schema"),
+    importlib.import_module("app.database.migrations.0002_publishing_history"),
 ]
 
 

@@ -2,6 +2,14 @@
 
 All notable changes to Social Nexa will be documented in this file.
 
+## [0.3.1] - 2026-12-11 (Stage 03 Remediation)
+
+### Added
+- Sequential migration `0002_publishing_history.py` creating the `publishing_history` table and indexes.
+- `PublishingHistoryRecord` dataclass model and `PublishingRepository.record_history`, `get_history_entry`, and `list_history` methods.
+- Root-level `DATABASE_SCHEMA.md` documenting all tables, columns, foreign keys, indexes, migrations, and integrity/security rules.
+- Automated tests for `publishing_history` migration, foreign keys, nullable fields, invalid references, and `PRAGMA integrity_check`.
+
 ## [0.3.0] - 2026-12-11 (Stage 03)
 
 ### Added

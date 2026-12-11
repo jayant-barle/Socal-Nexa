@@ -1,8 +1,8 @@
-# Architecture — Social Nexa (Stage 03)
+# Architecture — Social Nexa (Stage 03 — v0.3.1)
 
 ## 1. Current Architecture
 
-Stage 03 adds the SQLite persistence layer, schema migrations, typed models, and parameterized repositories while keeping `ConfigManager` as the unified configuration interface:
+Stage 03 adds the SQLite persistence layer, sequential schema migrations (`0001`, `0002`), typed models, and parameterized repositories while keeping `ConfigManager` as the unified configuration interface (see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)):
 
 ```text
 app/main.py

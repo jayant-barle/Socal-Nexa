@@ -1,3 +1,14 @@
+# Tasks — Stage 03 Remediation (v0.3.1)
+
+- [x] Inspect Git state, commit `64022d6`, migrations, models, repositories, and tests
+- [x] Add sequential migration `0002_publishing_history.py` without modifying `0001_initial_schema.py`
+- [x] Add `PublishingHistoryRecord` model and `PublishingRepository` history methods
+- [x] Create root-level `DATABASE_SCHEMA.md`
+- [x] Add tests for `0002` migration, `publishing_history` constraints, nullable fields, invalid references, and `PRAGMA integrity_check`
+- [x] Bump version to `0.3.1`, update docs, verify full suite, and commit
+
+---
+
 # Tasks — Stage 03 (v0.3.0)
 
 - [x] Audit Stage 02 codebase, `ConfigManager`, logging, UI screens, tests, and Git state

@@ -16,15 +16,16 @@ def test_database_initialization_and_migrations(tmp_path: Path) -> None:
 
     try:
         assert db_path.exists()
-        assert manager.applied_migrations() == ["0001"]
+        assert manager.applied_migrations() == ["0001", "0002"]
 
         # Re-running initialize is idempotent.
         manager.initialize()
-        assert manager.applied_migrations() == ["0001"]
+        assert manager.applied_migrations() == ["0001", "0002"]
 
         conn = manager.connection.connect()
         fk_enabled = conn.execute("PRAGMA foreign_keys;").fetchone()[0]
         assert fk_enabled == 1
+        assert conn.execute("PRAGMA integrity_check;").fetchone()[0] == "ok"
 
         tables = {
             row["name"]
@@ -40,6 +41,7 @@ def test_database_initialization_and_migrations(tmp_path: Path) -> None:
             "media_files",
             "content_posts",
             "publishing_queue",
+            "publishing_history",
             "schedules",
             "ai_providers",
             "activity_logs",
