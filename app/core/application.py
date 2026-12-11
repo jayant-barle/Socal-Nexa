@@ -1,9 +1,13 @@
 """Main PySide6 application controller and minimal foundation window."""
 
+from pathlib import Path
+
 from PySide6.QtWidgets import QApplication
 
 from app import __app_name__, __version__
 from app.core.config_manager import ConfigManager
+from app.database.manager import DatabaseManager
+from app.database.repositories.settings_repository import SettingsRepository
 from app.logging.logger import get_logger, setup_logging, shutdown_logging
 from app.ui.main_window import MainWindow
 from app.utils.paths import AppPaths, resolve_paths
@@ -21,6 +25,7 @@ class SocialNexaApplication:
         self.qt_app = qt_app
         self.paths = paths if paths is not None else resolve_paths(ensure_dirs=True)
         self.config_manager = ConfigManager(paths=self.paths)
+        self.db_manager: DatabaseManager | None = None
         self.window: MainWindow | None = None
         self.logger = get_logger("app")
         self._initialized = False
@@ -37,6 +42,14 @@ class SocialNexaApplication:
             level=config.get("logging_level", "INFO"),
         )
         self.logger = get_logger("app")
+
+        db_path = Path(config.get("database_dir", str(self.paths.data_dir))) / "social_nexa.db"
+        self.db_manager = DatabaseManager(db_path)
+        self.db_manager.initialize()
+        self.config_manager.attach_settings_repository(
+            SettingsRepository(self.db_manager.connection)
+        )
+        config = self.config_manager.load()
 
         app_name = config.get("app_name", __app_name__)
         app_version = config.get("app_version", __version__)
@@ -72,4 +85,6 @@ class SocialNexaApplication:
             return
         self._shutdown_called = True
         self.logger.info("Shutting down %s", __app_name__)
+        if self.db_manager is not None:
+            self.db_manager.close()
         shutdown_logging()

@@ -1,8 +1,8 @@
-# Architecture — Social Nexa (Stage 02)
+# Architecture — Social Nexa (Stage 03)
 
 ## 1. Current Architecture
 
-Stage 02 adds the centralized UI shell, theme system, reusable components, and 10 screen shells on top of Stage 01's core foundation:
+Stage 03 adds the SQLite persistence layer, schema migrations, typed models, and parameterized repositories while keeping `ConfigManager` as the unified configuration interface:
 
 ```text
 app/main.py
@@ -11,8 +11,9 @@ app/main.py
           │      ├── app/ui/theme/ (colors, typography, styles)
           │      ├── app/ui/components/ (Sidebar, Header, StatCard, ContentCard, EmptyState, ...)
           │      └── app/ui/pages/ (10 screen shells + BasePage)
-          ├── app/core/config_manager.py (ConfigManager)
+          ├── app/core/config_manager.py (ConfigManager + optional SettingsRepository sync)
           │      └── app/config/defaults.py
+          ├── app/database/ (DatabaseConnection, DatabaseManager, migrations, models, repositories)
           ├── app/logging/logger.py (setup_logging, get_logger, RedactingFilter)
           └── app/utils/paths.py (AppPaths, resolve_paths, ensure_directories)
 ```

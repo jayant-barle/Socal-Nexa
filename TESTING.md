@@ -1,3 +1,25 @@
+# Testing & Verification — Stage 03 (v0.3.0)
+
+## Stage 03 Test Cases
+
+- `tests/test_database.py`:
+  - `test_database_initialization_and_migrations`
+  - `test_transaction_rollback_on_error`
+  - `test_foreign_key_constraint_enforced`
+- `tests/test_repositories.py`:
+  - `test_settings_repository_types_and_secret_rejection`
+  - `test_config_manager_syncs_with_settings_repository`
+  - `test_domain_repositories_crud_and_constraints`
+
+## Verification Results (Stage 03)
+
+- `pytest -v`: **21 passed**
+- `pytest --cov=app --cov-report=term-missing`: **21 passed**, coverage reported in CI/verification run
+- `ruff check .` & `ruff format --check .`: **All checks passed**
+- Application launch and shutdown verified (`EXIT_CODE: 0`, `data/social_nexa.db` initialized cleanly).
+
+---
+
 # Testing & Verification — Stage 02 (v0.2.0)
 
 ## Test Environment

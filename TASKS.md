@@ -1,3 +1,17 @@
+# Tasks — Stage 03 (v0.3.0)
+
+- [x] Audit Stage 02 codebase, `ConfigManager`, logging, UI screens, tests, and Git state
+- [x] Implement SQLite connection, transaction manager, and custom database exceptions (`app/database/connection.py`, `exceptions.py`)
+- [x] Implement schema migration runner and initial schema (`app/database/manager.py`, `migrations/0001_initial_schema.py`)
+- [x] Create typed dataclass models (`app/database/models/`)
+- [x] Create parameterized repositories (`app/database/repositories/`)
+- [x] Extend `ConfigManager` to synchronize with `SettingsRepository` and integrate `DatabaseManager` into `SocialNexaApplication`
+- [x] Write automated tests for migrations, transactions, foreign keys, and all repositories
+- [x] Verify `pytest`, `pytest-cov`, `ruff check`, `ruff format --check`, and app launch/shutdown
+- [x] Update documentation and commit Stage 03 changes
+
+---
+
 # Tasks — Stage 02 (v0.2.0)
 
 - [x] Audit Stage 01 codebase, structure, config, logging, tests, and Git status

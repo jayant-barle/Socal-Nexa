@@ -2,6 +2,15 @@
 
 All notable changes to Social Nexa will be documented in this file.
 
+## [0.3.0] - 2026-12-11 (Stage 03)
+
+### Added
+- SQLite connection and transaction manager (`app/database/connection.py`, `exceptions.py`) with `PRAGMA foreign_keys = ON` and WAL mode.
+- Schema migration manager and initial schema (`app/database/manager.py`, `migrations/0001_initial_schema.py`) covering `settings`, `facebook_accounts`, `trend_topics`, `media_files`, `content_posts`, `publishing_queue`, `schedules`, `ai_providers`, and `activity_logs`.
+- Typed dataclass models (`app/database/models/`) and parameterized repositories (`app/database/repositories/`).
+- Unified `ConfigManager` synchronization with `SettingsRepository` and `DatabaseManager` lifecycle integration in `SocialNexaApplication`.
+- Automated database and repository tests (`tests/test_database.py`, `tests/test_repositories.py`).
+
 ## [0.2.0] - 2026-12-11 (Stage 02)
 
 ### Added

@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from app.config.defaults import (
     SECRET_KEY_MARKERS,
@@ -12,6 +12,9 @@ from app.config.defaults import (
 )
 from app.logging.logger import get_logger
 from app.utils.paths import AppPaths, resolve_paths
+
+if TYPE_CHECKING:
+    from app.database.repositories.settings_repository import SettingsRepository
 
 logger = get_logger("config")
 
@@ -53,6 +56,7 @@ class ConfigManager:
         self,
         config_path: Path | None = None,
         paths: AppPaths | None = None,
+        settings_repo: "SettingsRepository | None" = None,
     ) -> None:
         self.paths = paths if paths is not None else resolve_paths()
         self.config_path = (
@@ -60,7 +64,12 @@ class ConfigManager:
             if config_path is not None
             else self.paths.config_dir / "settings.json"
         )
+        self._settings_repo = settings_repo
         self._config: dict[str, Any] = get_default_config(self.paths)
+
+    def attach_settings_repository(self, settings_repo: "SettingsRepository") -> None:
+        """Attach a SQLite settings repository to synchronize persistent settings."""
+        self._settings_repo = settings_repo
 
     @property
     def config(self) -> dict[str, Any]:
@@ -105,6 +114,14 @@ class ConfigManager:
             else:
                 logger.warning("Invalid config value for '%s'; keeping default.", key)
 
+        if self._settings_repo is not None:
+            for record in self._settings_repo.list_settings():
+                if _is_secret_key(record.key):
+                    continue
+                is_valid, normalized = _validate_value(record.key, record.value)
+                if is_valid:
+                    merged[record.key] = normalized
+
         self._config = merged
         return self.config
 
@@ -123,6 +140,10 @@ class ConfigManager:
 
         self.config_path.parent.mkdir(parents=True, exist_ok=True)
         self.config_path.write_text(json.dumps(sanitized, indent=2) + "\n", encoding="utf-8")
+        if self._settings_repo is not None:
+            for key, value in sanitized.items():
+                if isinstance(value, (str, int, float, bool)):
+                    self._settings_repo.set_setting(key, value)
         self._config = sanitized
         return self.config
 

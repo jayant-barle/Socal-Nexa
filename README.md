@@ -2,7 +2,7 @@
 
 AI-powered social media automation desktop application built with Python and PySide6 for Windows 11.
 
-> **Current Status:** Stage 02 of 22 (`v0.2.0`) — Desktop UI & Navigation System. Future automation, AI, database, and publishing features are not yet implemented.
+> **Current Status:** Stage 03 of 22 (`v0.3.0`) — Database & Configuration Infrastructure (SQLite + migrations + repositories). Future automation, AI, and publishing features are not yet implemented.
 
 ## Prerequisites
 

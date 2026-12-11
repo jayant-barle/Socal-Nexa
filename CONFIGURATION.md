@@ -1,6 +1,6 @@
-# Configuration Reference — Social Nexa (Stage 01)
+# Configuration Reference — Social Nexa (Stage 03)
 
-Configuration is stored locally in `config/settings.json` (git-ignored) and managed by `app/core/config_manager.py`. Missing or invalid values fall back to defaults defined in `app/config/defaults.py`.
+Configuration is stored locally in `config/settings.json` (git-ignored) and managed by `app/core/config_manager.py`, which optionally synchronizes non-secret primitive settings (`str`, `int`, `float`, `bool`) with the SQLite `settings` table via `SettingsRepository`. Missing or invalid values fall back to defaults defined in `app/config/defaults.py`.
 
 ## Supported Options
 
