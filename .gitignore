@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing & linting
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Runtime data, logs, media, backups & local config
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+media/*
+!media/.gitkeep
+config/*
+!config/.gitkeep
+backups/*
+!backups/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.swp
